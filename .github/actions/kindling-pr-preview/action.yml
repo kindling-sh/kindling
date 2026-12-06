@@ -30,10 +30,10 @@ description: "Deploy a PR to shared staging and post/update a values-prod.yaml p
 
 inputs:
   name:
-    description: "Unique request name, passed through to kindling-snapshot-deploy (e.g. pr-${{ github.event.pull_request.number }})"
+    description: "Unique request name, passed through to kindling-snapshot-deploy (e.g. pr-123, using the calling workflow's github.event.pull_request.number)"
     required: true
   pr-number:
-    description: "Pull request number to comment on (e.g. ${{ github.event.pull_request.number }})"
+    description: "Pull request number to comment on (e.g. the calling workflow's github.event.pull_request.number)"
     required: true
   registry:
     description: "Target container registry (passed through as --registry)"
@@ -42,7 +42,7 @@ inputs:
     description: "Kubeconfig context name for the staging cluster (passed through as --context)"
     required: true
   staging-kubeconfig:
-    description: "Full kubeconfig YAML for the staging cluster -- pass ${{ secrets.STAGING_KUBECONFIG }}, never a literal value"
+    description: "Full kubeconfig YAML for the staging cluster -- pass the calling workflow's secrets.STAGING_KUBECONFIG, never a literal value"
     required: true
   extra-args:
     description: "Additional `kindling snapshot` flags (e.g. --creds-config, --namespace, --ingress-services). --deploy/--registry/--context/--non-interactive/--render-prod-values are always added automatically."

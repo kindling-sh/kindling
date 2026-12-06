@@ -38,7 +38,7 @@ inputs:
     description: "Kubeconfig context name for the staging cluster (passed through as --context)"
     required: true
   staging-kubeconfig:
-    description: "Full kubeconfig YAML for the staging cluster -- pass ${{ secrets.STAGING_KUBECONFIG }}, never a literal value"
+    description: "Full kubeconfig YAML for the staging cluster -- pass the calling workflow's secrets.STAGING_KUBECONFIG, never a literal value"
     required: true
   extra-args:
     description: "Additional `kindling snapshot` flags (e.g. --creds-config, --namespace, --ingress-services in deploy mode; --branch/--name/--namespace/--format overrides in destroy mode). --deploy/--registry/--context/--non-interactive (deploy mode) or --destroy/--context (destroy mode) are always added automatically."

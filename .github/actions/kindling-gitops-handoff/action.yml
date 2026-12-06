@@ -48,7 +48,7 @@ inputs:
     required: false
     default: "environments/production"
   gitops-token:
-    description: "Token with push access to gitops-repo (and pull-requests:write if open-pr is true) -- pass ${{ secrets.GITOPS_PAT }}, never a literal value. Only needs access to gitops-repo, not the current repo."
+    description: "Token with push access to gitops-repo (and pull-requests:write if open-pr is true) -- pass the calling workflow's secrets.GITOPS_PAT, never a literal value. Only needs access to gitops-repo, not the current repo."
     required: true
   open-pr:
     description: "Open a PR against gitops-base-branch instead of committing directly to it"
