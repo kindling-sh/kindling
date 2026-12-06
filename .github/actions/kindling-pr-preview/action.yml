@@ -62,7 +62,12 @@ runs:
   using: "composite"
   steps:
     - id: deploy
-      uses: ./.github/actions/kindling-snapshot-deploy
+      # NOTE: must be an explicit kindling-sh/kindling@ref, not a relative
+      # ./ path -- GitHub Actions resolves relative `uses:` paths against
+      # the *calling* workflow's own checked-out repo (e.g. simple-test),
+      # not this action's own repo, so a relative path here 404s for any
+      # consumer outside kindling-sh/kindling itself.
+      uses: kindling-sh/kindling/.github/actions/kindling-snapshot-deploy@main
       with:
         name: ${{ inputs.name }}
         registry: ${{ inputs.registry }}
